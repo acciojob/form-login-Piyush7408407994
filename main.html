@@ -1,41 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form Login</title>
-</head>
-<body>
-  <h2>Form Login</h2>
-  
-  <form id="nameForm" onsubmit="return getFormvalue()">
-    <label>First Name: </label>
-    <input type="text" name="fname" required><br><br>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Form Login</title>
+	</head>
+	<body>
+		<form id="loginForm" onsubmit="getFormvalue(event)">
+			<h2>Form Login</h2>
+			<label for="fname">First Name:</label><br>
+			<input type="text" name="fname" id="fname" placeholder="Enter first name"><br>
 
-    <label>Last Name: </label>
-    <input type="text" name="lname" required><br><br>
+			<label for="lname">Last Name:</label><br>
+			<input type="text" name="lname" id="lname" placeholder="Enter last name"><br>
 
-    <button type="submit">Submit</button>
-  </form>
+			<button type="submit">Submit</button>
+		</form>
 
-  <script>
-    function getFormvalue() {
-     
-      const firstName = document.querySelector("input[name='fname']").value.trim();
-      const lastName = document.querySelector("input[name='lname']").value.trim();
+		<script>
+			function getFormvalue(event) {
+				event.preventDefault();
 
-     
-      const fullName = firstName + " " + lastName;
+				let firstName = document.querySelector("#fname").value.trim();
+				let lastName = document.querySelector("#lname").value.trim();
 
-      
-      if (firstName === "" && lastName === "") {
-        alert("Please enter your name!");
-      } else {
-        alert(fullName);
-      }
+				if (firstName === "" && lastName === "") {
+					alert("Please enter your name.");
+					return;
+				}
 
-      return false; 
-    }
-  </script>
-</body>
+
+				alert(firstName + " " + lastName);
+			}
+		</script>
+	</body>
 </html>
